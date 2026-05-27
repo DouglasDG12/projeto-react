@@ -1,7 +1,8 @@
-import { Title, Container, TopBackground, Form, ContainerInput, Input, Button, InputLabel } from './styles'
+import { Title, Container, TopBackground, Form, ContainerInput, Input, InputLabel, h1 } from './styles'
 import { useRef } from 'react'
 import UsersImage from '../../assets/users.png'
 import api from '../../services/api'
+import Button from '../../components/Button'
 
 function Home() {
 
@@ -12,7 +13,7 @@ function Home() {
   async function registerNewUser() {
     const data = await api.post('/usuarios', {
       email: inputEmail.current.value,
-      age: inputAge.current.value,
+      age: parseInt(inputAge.current.value),
       name: inputName.current.value
     })
 
@@ -66,7 +67,7 @@ function Home() {
         <Button type='button' onClick={registerNewUser}>Cadastrar Usuário</Button>
       </Form>
 
-    </Container>
+    </Container> 
 
   )
 }
