@@ -1,8 +1,8 @@
 import {Button} from './styles'
 
-function DefaultButton(){
+function DefaultButton({children, theme, ...props}){
     return(
-        <Button>OK OK</Button>
+        <Button {...props} theme={theme}>{children}</Button>
     )
 }
 

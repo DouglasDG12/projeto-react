@@ -1,10 +1,13 @@
-import { Title, Container, TopBackground, Form, ContainerInput, Input, InputLabel, h1 } from './styles'
+import { Title, Container, Form, ContainerInput, Input, InputLabel } from './styles'
 import { useRef } from 'react'
-import UsersImage from '../../assets/users.png'
 import api from '../../services/api'
 import Button from '../../components/Button'
+import TopBackground from '../../components/Button/TopBackground'
+import { useNavigate } from 'react-router'
 
 function Home() {
+
+  const navigate = useNavigate()
 
   const inputName = useRef()
   const inputAge = useRef()
@@ -15,24 +18,23 @@ function Home() {
       email: inputEmail.current.value,
       age: parseInt(inputAge.current.value),
       name: inputName.current.value
+
+      
     })
 
-    console.log(data)
+    navigate('/lista-de-usuarios')
   }
 
   return (
 
     <Container>
 
-      <TopBackground>
-        <img src={UsersImage} />
-      </TopBackground>
+      <TopBackground />
 
       <Form >
         <Title> Cadastrar Usuário </Title>
 
         <ContainerInput>
-
 
           <div>
             <InputLabel>
@@ -64,10 +66,12 @@ function Home() {
 
 
 
-        <Button type='button' onClick={registerNewUser}>Cadastrar Usuário</Button>
+        <Button type='button' onClick={registerNewUser} theme='primary'>Cadastrar Usuário</Button>
       </Form>
 
-    </Container> 
+      <Button type='button' onClick={() => navigate('/lista-de-usuarios')}>Ver Lista de Usuários </Button>
+
+    </Container>
 
   )
 }
